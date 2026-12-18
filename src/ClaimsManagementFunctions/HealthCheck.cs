@@ -1,9 +1,9 @@
+using System.Net;
 using Microsoft.Azure.Functions.Worker;
+using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 
-namespace ClaimsManagementFunctions;
+namespace ClaimsManagement.Functions;
 
 public class HealthCheck
 {
@@ -15,9 +15,26 @@ public class HealthCheck
     }
 
     [Function("HealthCheck")]
-    public IActionResult Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")] HttpRequest req)
+    public async Task<HttpResponseData> Run(
+        [HttpTrigger(
+            AuthorizationLevel.Anonymous,
+            "get",
+            Route = "health")]
+        HttpRequestData request)
     {
-        _logger.LogInformation("C# HTTP trigger function processed a request.");
-        return new OkObjectResult("Welcome to Azure Functions!");
+        _logger.LogInformation(
+            "Health check function executed.");
+
+        var response = request.CreateResponse(
+            HttpStatusCode.OK);
+
+        await response.WriteAsJsonAsync(new
+        {
+            application = "Claims Management",
+            status = "Healthy",
+            timestamp = DateTime.UtcNow
+        });
+
+        return response;
     }
 }
