@@ -1,20 +1,22 @@
-using Azure.Monitor.OpenTelemetry.Exporter;
-using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Builder;
-using Microsoft.Azure.Functions.Worker.OpenTelemetry;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using OpenTelemetry;
+using ClaimsManagementFunctions.Data;
+using Microsoft.EntityFrameworkCore;
+
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
 builder.ConfigureFunctionsWebApplication();
 
-if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("APPLICATIONINSIGHTS_CONNECTION_STRING")))
+var connectionString =
+    builder.Configuration["SqlConnectionString"]
+    ?? throw new InvalidOperationException(
+        "SQL connection string is missing.");
+
+builder.Services.AddDbContext<ClaimsDbContext>(options =>
 {
-    builder.Services.AddOpenTelemetry()
-        .UseFunctionsWorkerDefaults()
-        .UseAzureMonitorExporter();
-}
+    options.UseSqlServer(connectionString);
+});
 
 builder.Build().Run();
