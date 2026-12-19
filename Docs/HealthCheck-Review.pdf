@@ -1,0 +1,120 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3771 >>
+stream
+BT /F2 9 Tf 0.0 0.39 0.4 rg 48 746 Td (CLAIMS MANAGEMENT     /     AZURE FUNCTIONS                                             01   /   02) Tj ET
+BT /F2 26 Tf 0.1 0.19 0.29 rg 48 707 Td (HealthCheck walkthrough) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 675 Td (This endpoint checks whether the function can respond. A successful request returns HTTP) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 659 Td (200 OK and a JSON body. The local launch profile uses port 7202.) Tj ET
+0.93 0.96 0.97 rg 48 593 516 68 re f
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 635 Td (GET http://localhost:7202/api/health) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 621 Td () Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 607 Td ({ "application": "Claims Management", "status": "Healthy",) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 593 Td (  "timestamp": "2026-12-18T15:30:00Z" }) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 558 Td (1    Imports and namespace) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 537 Td (System.Net supplies HttpStatusCode. The Functions Worker namespaces provide the function) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 521 Td (and trigger attributes, HttpRequestData and HttpResponseData. Microsoft.Extensions.Logging) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 505 Td (provides ILogger. The class belongs to the ClaimsManagement.Functions namespace.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 478 Td (2    Logger injection) Tj ET
+0.93 0.96 0.97 rg 48 449 516 26 re f
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 449 Td (public class HealthCheck\(ILogger<HealthCheck> _logger\)) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 425 Td (The primary constructor receives a logger through dependency injection. The type parameter) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 409 Td (sets the log category to ClaimsManagement.Functions.HealthCheck.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 382 Td (3    Registration and routing) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 361 Td ([Function\("HealthCheck"\)] registers Run with the Functions runtime. The HTTP trigger accepts) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 345 Td (GET requests. The default /api prefix combines with the health route to form /api/health.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 329 Td (AuthorizationLevel.Anonymous means callers need no function key.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 302 Td (4    Request and execution) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 281 Td (The public Run method receives the incoming HttpRequestData. Its async Task<HttpResponseData>) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 265 Td (return type lets it await the JSON write. LogInformation records that execution reached this point) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 249 Td (before the response is built. The message alone cannot confirm that the request succeeded.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 222 Td (5    Response and timestamp) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 201 Td (request.CreateResponse\(HttpStatusCode.OK\) creates a 200 response. WriteAsJsonAsync writes) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 185 Td (an anonymous object containing the application name, a fixed status and DateTime.UtcNow.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 169 Td (After the write completes, return response hands the result to the host for delivery.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 142 Td (What does Healthy guarantee?) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 121 Td (This is a liveness check. It does not test the database, storage, Service Bus or external services.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 105 Td (A separate readiness endpoint could check the dependencies required to process claims.) Tj ET
+BT /F1 9 Tf 0.0 0.39 0.4 rg 48 32 Td (src/ClaimsManagementFunctions     /     HealthCheck.cs     +     Program.cs     +     host.json) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3918 >>
+stream
+BT /F2 9 Tf 0.0 0.39 0.4 rg 48 746 Td (CLAIMS MANAGEMENT     /     AZURE FUNCTIONS                                             02   /   02) Tj ET
+BT /F2 26 Tf 0.1 0.19 0.29 rg 48 707 Td (Where the log message goes) Tj ET
+0.93 0.96 0.97 rg 48 667 516 26 re f
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 667 Td (_logger.LogInformation\("Health check function executed."\);) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 632 Td (Local development) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 611 Td (Look in the terminal running the Azure Functions host or in the IDE output for that process.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 595 Td (With the host running, open http://localhost:7202/api/health and look for the message above.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 579 Td (If it is missing, check whether the logging filters allow Information for the HealthCheck category.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 552 Td (Configuration reviewed) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 531 Td (local.settings.json contained AzureWebJobsStorage and FUNCTIONS_WORKER_RUNTIME.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 515 Td (Neither the file nor the inspected shell set APPLICATIONINSIGHTS_CONNECTION_STRING.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 499 Td (The project has no explicit file or database logging provider. The local console is the expected) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 483 Td (destination. A live request was not verified during the review.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 456 Td (Azure Monitor and Application Insights) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 435 Td (host.json sets telemetryMode to OpenTelemetry. When the connection string is present,) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 419 Td (Program.cs registers OpenTelemetry with UseFunctionsWorkerDefaults and enables the Azure) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 403 Td (Monitor exporter with UseAzureMonitorExporter. The connection string identifies the destination.) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 387 Td (The deployed resource and its logging filters were not verified.) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 360 Td (Find the message in Application Insights) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 339 Td (Open Logs in the Application Insights resource linked to the function app. Choose a time range) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 323 Td (that includes the request, then run this query.) Tj ET
+0.93 0.96 0.97 rg 48 257 516 68 re f
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 299 Td (traces) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 285 Td (| where message contains "Health check function executed.") Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 271 Td (| project timestamp, message, severityLevel, operation_Id) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 257 Td (| order by timestamp desc) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 222 Td (Query the Log Analytics workspace directly) Tj ET
+0.93 0.96 0.97 rg 48 151 516 68 re f
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 193 Td (AppTraces) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 179 Td (| where Message contains "Health check function executed.") Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 165 Td (| project TimeGenerated, Message, SeverityLevel, OperationId) Tj ET
+BT /F3 10 Tf 0.1 0.19 0.29 rg 60 151 Td (| order by TimeGenerated desc) Tj ET
+BT /F2 14 Tf 0.0 0.39 0.4 rg 48 116 Td (Review recommendations) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 95 Td (Consider /api/health/live for liveness and /api/health/ready for dependency checks. A probe every) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 79 Td (30 seconds produces 2,880 log calls per day. Consider Debug for routine probes if that volume) Tj ET
+BT /F1 10.5 Tf 0.1 0.19 0.29 rg 48 63 Td (is unnecessary. The review added comments only. The build passed with no warnings or errors.) Tj ET
+BT /F1 9 Tf 0.0 0.39 0.4 rg 48 32 Td (src/ClaimsManagementFunctions     /     HealthCheck.cs     +     Program.cs     +     host.json) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000334 00000 n 
+0000000480 00000 n 
+0000004302 00000 n 
+0000004448 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8417
+%%EOF

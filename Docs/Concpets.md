@@ -6,3 +6,6 @@
 Powershell command
 
 New-Item -Name "README.md"   
+
+
+func new --name HealthCheck --template "HTTP trigger" --authlevel anonymous
