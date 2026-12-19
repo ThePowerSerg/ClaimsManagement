@@ -3,48 +3,36 @@ using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 using ClaimsManagementFunctions.Models;
+using Microsoft.AspNetCore.Mvc;
+using ClaimsManagementFunctions.Data;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClaimsManagementFunctions.Functions;
 
-public class GetClaims(ILogger<GetClaims> logger)
+public class GetClaims
 {
-    private readonly ILogger<GetClaims> _logger = logger;
+    private readonly ClaimsDbContext _context;
+
+    public GetClaims(ClaimsDbContext context)
+    {
+        _context = context;
+    }
 
     [Function("GetClaims")]
-    public async Task<HttpResponseData> Run(
+    public async Task<IActionResult> Run(
         [HttpTrigger(
             AuthorizationLevel.Anonymous,
             "get",
             Route = "claims")]
-        HttpRequestData request)
+        HttpRequest request,
+        CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Retrieving claims.");
+        var claims = await _context.Claims
+            .AsNoTracking()
+            .OrderBy(c => c.Id)
+            .ToListAsync(cancellationToken);
 
-        var claims = new List<Claim>
-        {
-            new()
-            {
-                Id = 1,
-                ClaimantName = "Sample Claimant A",
-                Description = "Property damage",
-                Amount = 4500,
-                Status = "Pending"
-            },
-            new()
-            {
-                Id = 2,
-                ClaimantName = "Sample Claimant B",
-                Description = "Vehicle damage",
-                Amount = 7250,
-                Status = "Approved"
-            }
-        };
-
-        var response = request.CreateResponse(
-            HttpStatusCode.OK);
-
-        await response.WriteAsJsonAsync(claims);
-
-        return response;
+        return new OkObjectResult(claims);
     }
 }
